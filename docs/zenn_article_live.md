@@ -20,7 +20,7 @@ published: false
 
 @[youtube](aTzeIqVhmmc)
 
-![LLM-jp-Moshi の Web 画面。右側に Moshi が話した内容のテキストが表示されている](/images/llm-jp-moshi-live-databricks-ssh/moshi-web-ui.png)
+![LLM-jp-Moshi の Web 画面。右側に Moshi が話した内容のテキストが表示されている](https://static.zenn.studio/user-upload/b61e39e545d7-20261224.png)
 
 この記事でわかること:
 
