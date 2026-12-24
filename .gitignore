@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+*.safetensors
+*.bin
+*.gguf
+.env
+.databrickscfg
+*.log
+.DS_Store
+*.wav
+*.nemo
+*.tar.gz

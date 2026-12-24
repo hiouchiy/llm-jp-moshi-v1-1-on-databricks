@@ -1,0 +1,103 @@
+{
+ "conditions": {
+  "gpu": "NVIDIA A10G, 23028 MiB, 595.91.07",
+  "environment": "databricks_ai_v6",
+  "engine": "moshi 0.2.2 (PyTorch, bfloat16, CUDA graphs)",
+  "clips": "FLEURS ja test の先頭 16 発話（計 208.3 秒）",
+  "pad_silence_sec": 4.0,
+  "stream_audio_sec_definition": "各発話 + 4 秒の無音（Moshi が処理する音声の長さ）。16 本で 272.3 秒",
+  "rtfx_definition": "処理した音声の秒数 / 経過時間",
+  "realtime_budget_ms_per_step": 80.0,
+  "sessions_one_at_a_time": "1 GPU で 1 セッションずつ処理（PyFunc の 1 replica と同じ）。concurrency はリクエストの同時発行数で、超えた分は待ち行列になる",
+  "sessions_batched": "B セッションを 1 つの batch-B streaming state で同時に処理（各セッションが実時間で動くかを ms/step で判定）",
+  "runs": 1
+ },
+ "sessions_one_at_a_time": [
+  {
+   "concurrency": 1,
+   "clips": 16,
+   "stream_audio_sec": 272.3,
+   "wall_sec": 188.3,
+   "rtfx": 1.446,
+   "req_per_sec": 0.085,
+   "latency_p50_sec": 11.2786,
+   "latency_p95_sec": 15.7064,
+   "error_rate": 0.0,
+   "sample_errors": []
+  },
+  {
+   "concurrency": 4,
+   "clips": 16,
+   "stream_audio_sec": 272.3,
+   "wall_sec": 188.68,
+   "rtfx": 1.443,
+   "req_per_sec": 0.085,
+   "latency_p50_sec": 43.5949,
+   "latency_p95_sec": 53.3489,
+   "error_rate": 0.0,
+   "sample_errors": []
+  },
+  {
+   "concurrency": 16,
+   "clips": 16,
+   "stream_audio_sec": 272.3,
+   "wall_sec": 190.19,
+   "rtfx": 1.431,
+   "req_per_sec": 0.084,
+   "latency_p50_sec": 114.3136,
+   "latency_p95_sec": 182.7141,
+   "error_rate": 0.0,
+   "sample_errors": []
+  }
+ ],
+ "sessions_batched": [
+  {
+   "batch_size": 1,
+   "clips_processed": 16,
+   "wall_sec": 192.59,
+   "rtfx": 1.414,
+   "ms_per_step_p50": 56.205,
+   "realtime_per_session": true,
+   "call_latency_p50_sec": 11.5732,
+   "error": false,
+   "torch_peak_alloc_gib": 16.37
+  },
+  {
+   "batch_size": 2,
+   "clips_processed": 16,
+   "wall_sec": 115.92,
+   "rtfx": 2.349,
+   "ms_per_step_p50": 57.215,
+   "realtime_per_session": true,
+   "call_latency_p50_sec": 12.7768,
+   "error": false,
+   "torch_peak_alloc_gib": 17.87
+  },
+  {
+   "batch_size": 4,
+   "clips_processed": 16,
+   "wall_sec": 66.01,
+   "rtfx": 4.124,
+   "ms_per_step_p50": 64.715,
+   "realtime_per_session": true,
+   "call_latency_p50_sec": 15.7941,
+   "error": false,
+   "torch_peak_alloc_gib": 20.85
+  },
+  {
+   "batch_size": 8,
+   "clips_processed": 0,
+   "wall_sec": 0.41,
+   "rtfx": null,
+   "ms_per_step_p50": null,
+   "realtime_per_session": false,
+   "call_latency_p50_sec": null,
+   "error": true,
+   "torch_peak_alloc_gib": 21.23
+  }
+ ],
+ "batch_errors": [
+  "batch 8: AssertionError:  is already streaming!"
+ ],
+ "batch_8_note": "batch 8 は streaming state の確保中に失敗（確保中の torch のピーク 21.23 GiB / A10G 23 GB）。記録された例外は、失敗後の batch-1 state の再作成で出た moshi の assertion（is already streaming）で、元の例外は GPU メモリ不足と推定（元の例外は記録できていない）"
+}

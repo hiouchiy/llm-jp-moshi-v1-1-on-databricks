@@ -1,0 +1,270 @@
+{
+ "status": "PASS",
+ "model_id": "llm-jp/llm-jp-moshi-v1.1-base",
+ "revision": "6a1dccb7f91bb882a97b0aa36ded9dbeaa2008be",
+ "started_at": "2026-12-23T13:39:39+09:00",
+ "finished_at": "2026-12-23T13:59:22+09:00",
+ "environment": "databricks_ai_v6",
+ "gpu": "NVIDIA A10G, 23028 MiB, 595.91.07",
+ "accelerator_type": "GPU_1xA10",
+ "engine": {
+  "moshi": "0.2.2",
+  "torch": "2.11.0+cu130",
+  "torchaudio": "2.11.0+cu130",
+  "numpy": "2.3.4",
+  "safetensors": "0.8.0",
+  "sentencepiece": "0.2.1",
+  "einops": "0.8.2",
+  "huggingface-hub": "1.22.0",
+  "transformers": "5.8.1",
+  "bitsandbytes": "0.51.0"
+ },
+ "extra_dependencies": [
+  {
+   "package": "bitsandbytes==0.51.0",
+   "reason": "moshi 0.2.2 は linear 層の呼び出しごとに bitsandbytes を import する（量子化していない重みでも必要）。AI v6 に同梱されていないため追加（torch は constraints で同梱版に固定）"
+  },
+  {
+   "package": "moshi==0.2.2",
+   "reason": "推論エンジン本体（Model Card の指定 moshi<=0.2.2）。宣言されている依存の版指定（torch<2.7 など）は使わず --no-deps で追加"
+  }
+ ],
+ "checkpoint_keys_renamed": 166,
+ "checkpoint_note": "model.safetensors（rev 6a1dccb7）の 166 個のテンソル名（gating.linear_in_weight など）を moshi 0.2.x の名前（gating.linear_in.weight など）に置き換えてから読み込む（safetensors のヘッダーだけを書き換え、テンソルのデータには触れない）。置き換え後の名前と shape は LLM-jp-Moshi-v1 と完全に一致",
+ "settings": {
+  "pad_silence_sec": 4.0,
+  "sampling": "moshi 0.2.2 LMGen defaults (temp 0.8, temp_text 0.7, top_k 250, top_k_text 25)",
+  "dtype": "bfloat16",
+  "seed": 4242
+ },
+ "test_data": {
+  "dataset": "google/fleurs (CC-BY-4.0)",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "split": "test",
+  "ja_clips": 16,
+  "en_clips": 1,
+  "ja_audio_sec": 208.3,
+  "load_sec": 8.1
+ },
+ "metrics": {
+  "download_sec": 37.7,
+  "load_sec": 3.7,
+  "warmup_sec": 24.6,
+  "torch_alloc_after_load_gib": 16.21,
+  "torch_peak_alloc_gib": 21.23,
+  "gpu_mem_peak_mib": 22151
+ },
+ "tests": [
+  {
+   "name": "ja_reply_0",
+   "passed": true,
+   "informational": false,
+   "detail": {
+    "text": "こんにちは何か気になっている家電はありますか?はいへえはいなるほどそこまで意識されているんですねさっき技術の発展以外に",
+    "input_sec": 22.62,
+    "stream_sec": 26.64,
+    "output_sec": 26.64,
+    "steps": 333,
+    "wall_sec": 18.365,
+    "ms_per_step": 55.15,
+    "rtf": 0.6894,
+    "rms_all": 0.06041,
+    "rms_after_input": 0.06552,
+    "user_ref": "技術決定論のほとんどの解釈は、2つの一般論を共有しています。1つは技術の発展自体が文化的・政治的な影響を大きく超えた道をたどっていること、もう1つは技術が社会的に条件づけられたものではなく、むしろ内在"
+   },
+   "error": null
+  },
+  {
+   "name": "ja_reply_1",
+   "passed": true,
+   "informational": false,
+   "detail": {
+    "text": "こんにちは普段の生活で何か節約はしていますか?はいへえ大切ですよね具体的に何か調整していることは",
+    "input_sec": 10.74,
+    "stream_sec": 14.8,
+    "output_sec": 14.8,
+    "steps": 185,
+    "wall_sec": 10.205,
+    "ms_per_step": 55.16,
+    "rtf": 0.6895,
+    "rms_all": 0.07525,
+    "rms_after_input": 0.04935,
+    "user_ref": "地殻が薄いため、近い方には海が多くなることがあります。溶岩が浮上しやすくなっていました。"
+   },
+   "error": null
+  },
+  {
+   "name": "ja_reply_2",
+   "passed": true,
+   "informational": false,
+   "detail": {
+    "text": "こんにちは普段ネットショッピングはどうですか?うんうんそうだったんですねなんか特定のものを買うことが多いんですか?はい",
+    "input_sec": 17.4,
+    "stream_sec": 21.44,
+    "output_sec": 21.44,
+    "steps": 268,
+    "wall_sec": 14.785,
+    "ms_per_step": 55.17,
+    "rtf": 0.6896,
+    "rms_all": 0.04567,
+    "rms_after_input": 0.04448,
+    "user_ref": "都市はモロッコのスルタンによってダルル・バディアとして再建され、貿易拠点を設立したスペイン人貿易商によってカサブランカと名付けられました。"
+   },
+   "error": null
+  },
+  {
+   "name": "ja_reply_0_again_after_reset",
+   "passed": true,
+   "informational": false,
+   "detail": {
+    "text": "こんにちは何か気になっている家電はありますか?はいへえはいなるほどそこまで意識されているんですねさっき技術の発展以外に",
+    "input_sec": 22.62,
+    "stream_sec": 26.64,
+    "output_sec": 26.64,
+    "steps": 333,
+    "wall_sec": 18.341,
+    "ms_per_step": 55.08,
+    "rtf": 0.6885,
+    "rms_all": 0.06041,
+    "rms_after_input": 0.06552,
+    "user_ref": "技術決定論のほとんどの解釈は、2つの一般論を共有しています。1つは技術の発展自体が文化的・政治的な影響を大きく超えた道をたどっていること、もう1つは技術が社会的に条件づけられたものではなく、むしろ内在"
+   },
+   "error": null
+  },
+  {
+   "name": "realtime_capable",
+   "passed": true,
+   "informational": false,
+   "detail": {
+    "mean_ms_per_step": 55.14,
+    "budget_ms_per_step": 80.0
+   },
+   "error": null
+  },
+  {
+   "name": "ja_long_input_60s_class",
+   "passed": true,
+   "informational": false,
+   "detail": {
+    "text": "こんにちは何か気になっている家電はありますか?はいへえはいなるほどそこまで意識されているんですねはいはいはい確かにそうかもしれませんねはいはいはいはいはいはいはいはいはいはい素敵ですね。さっきの、川が変わるということですね。はいはいはいはいそれは驚きますねはいはいはいはいへえはいはいはいはいはいはいはいどうぞはいはいはいはいはいはいはい。はいはいはいはいはいはいはいはいはいはいはいはいはいはいどう",
+    "input_sec": 95.64,
+    "stream_sec": 99.68,
+    "output_sec": 99.68,
+    "steps": 1246,
+    "wall_sec": 68.494,
+    "ms_per_step": 54.97,
+    "rtf": 0.6871,
+    "rms_all": 0.05453,
+    "rms_after_input": 0.0809
+   },
+   "error": null
+  },
+  {
+   "name": "en_reply_info",
+   "passed": true,
+   "informational": true,
+   "detail": {
+    "text": "こんにちは電車の中だと移動時間が長いと大変ですよね。うん特にどのあたりが大変ですか?はい。",
+    "input_sec": 12.64,
+    "stream_sec": 16.72,
+    "output_sec": 16.72,
+    "steps": 209,
+    "wall_sec": 11.531,
+    "ms_per_step": 55.17,
+    "rtf": 0.6896,
+    "rms_all": 0.06254,
+    "rms_after_input": 0.00022,
+    "user_ref": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with o"
+   },
+   "error": null
+  },
+  {
+   "name": "asr_of_generated_speech_info",
+   "passed": true,
+   "informational": true,
+   "detail": [
+    {
+     "clip": "ja0",
+     "text_stream": "こんにちは何か気になっている家電はありますか?はいへえはいなるほどそこまで意識されているんですねさっき技術の発展以外に",
+     "whisper": "こんにちは。何か気になっている家電はありますか?はい。へっ。あれ?なるほど。そこまで意識されているんですね。さっき技術の発展以外に",
+     "cer_text_vs_whisper": 0.052
+    },
+    {
+     "clip": "ja1",
+     "text_stream": "こんにちは普段の生活で何か節約はしていますか?はいへえ大切ですよね具体的に何か調整していることは",
+     "whisper": "こんにちは子どもの清潔で何か出薬はしていますかはいえー大切ですよね具体的に何か調整していること",
+     "cer_text_vs_whisper": 0.213
+    },
+    {
+     "clip": "ja2",
+     "text_stream": "こんにちは普段ネットショッピングはどうですか?うんうんそうだったんですねなんか特定のものを買うことが多いんですか?はい",
+     "whisper": "こんにちは。普段線ネットショッピングはどうですか?うん。そうだったんですね。特定のものを買うことが多いんですか?はい。",
+     "cer_text_vs_whisper": 0.105
+    },
+    {
+     "clip": "jaR0",
+     "text_stream": "こんにちは何か気になっている家電はありますか?はいへえはいなるほどそこまで意識されているんですねさっき技術の発展以外に",
+     "whisper": "こんにちは。何か気になっている家電はありますか?はい。へっ。あれ?なるほど。そこまで意識されているんですね。さっき技術の発展以外に",
+     "cer_text_vs_whisper": 0.052
+    }
+   ],
+   "error": null
+  }
+ ],
+ "serving_model_logged_from": {
+  "environment": "databricks_ai_v5",
+  "engine": {
+   "moshi": "0.2.2",
+   "torch": "2.9.0+cu129",
+   "numpy": "2.1.3",
+   "safetensors": "0.7.0",
+   "bitsandbytes": "0.49.1",
+   "mlflow": "3.13.1",
+   "databricks-sdk": "0.180.0"
+  },
+  "pyfunc_clean_process_check": {
+   "load_sec": 8.5,
+   "predict_sec": 48.6,
+   "text": "こんにちは何か好きな教科はありますか?はいそうなんですねはいはいはい確かにどちらも大切そうですよね",
+   "error": null,
+   "has_audio": true,
+   "ms_per_step": 55.38
+  },
+  "metrics": {
+   "download_sec": 11.0,
+   "save_model_sec": 29.8,
+   "clean_check_sec": 62.1,
+   "log_model_sec": 70.4,
+   "register_sec": 653.1,
+   "gpu_mem_peak_mib": 17299
+  },
+  "registered": {
+   "uc_model_name": "llm_jp_moshi_v1_1",
+   "version": "1",
+   "packaging": "env_pack",
+   "mlflow": "3.13.1"
+  },
+  "extra_dependencies": [
+   "blinker==1.9.0",
+   "databricks-sdk==0.180.0",
+   "docker==7.2.0",
+   "Flask==3.1.3",
+   "flask-cors==6.0.5",
+   "graphene==3.4.3",
+   "graphql-core==3.2.14",
+   "graphql-relay==3.2.0",
+   "gunicorn==26.2.0",
+   "huey==3.5.5",
+   "itsdangerous==2.2.0",
+   "mlflow==3.13.1",
+   "mlflow-skinny==3.13.1",
+   "mlflow-tracing==3.13.1",
+   "moshi==0.2.2",
+   "prettytable==3.19.0",
+   "protobuf==6.33.6",
+   "skops==0.16.0",
+   "wcwidth==0.9.6",
+   "Werkzeug==3.1.9"
+  ]
+ }
+}

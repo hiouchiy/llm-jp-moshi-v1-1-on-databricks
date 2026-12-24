@@ -1,0 +1,310 @@
+{
+ "date": "2026-12-24 (JST)",
+ "setup": {
+  "compute": "AI Runtime serverless GPU, GPU_1xA10 (A10G 24GB), us-east-1, via `databricks ssh connect` (Databricks CLI v1.30.0)",
+  "environment": "serverless environment 6 (Python 3.12) + torch 2.11.0+cu130, moshi 0.2.2, sphn 0.1.12, aiohttp 3.11.18, bitsandbytes 0.51.0",
+  "model": "llm-jp/llm-jp-moshi-v1.1-base @ 6a1dccb7f91bb882a97b0aa36ded9dbeaa2008be (166 tensor names fixed by live/fixkeys.py)",
+  "client": "laptop in Japan; browser (moshi web UI) or live/selfcheck/ws_probe.py through the SSH port forward localhost:8998 -> GPU node :3000",
+  "setup_time_sec": {
+   "torch_install": 49,
+   "download_15_4GB": [
+    39.7,
+    48.7
+   ],
+   "setup_sh_rerun": 59
+  }
+ },
+ "network_baseline_ms": {
+  "tcp_connect_to_workspace_x5": [
+   184,
+   186,
+   199,
+   203,
+   476
+  ],
+  "note": "TCP connect time from the laptop, about one round trip"
+ },
+ "ws_ping_over_tunnel_ms": {
+  "n": 60,
+  "interval_sec": 0.5,
+  "min": 183,
+  "p50": 188,
+  "p90": 248,
+  "p95": 297,
+  "max": 319,
+  "sequence": [
+   185,
+   187,
+   184,
+   183,
+   189,
+   188,
+   184,
+   184,
+   188,
+   188,
+   184,
+   186,
+   189,
+   185,
+   223,
+   186,
+   184,
+   187,
+   191,
+   187,
+   187,
+   215,
+   185,
+   195,
+   244,
+   184,
+   319,
+   297,
+   198,
+   188,
+   203,
+   224,
+   183,
+   185,
+   183,
+   187,
+   189,
+   248,
+   199,
+   185,
+   194,
+   184,
+   189,
+   187,
+   293,
+   232,
+   186,
+   184,
+   198,
+   302,
+   260,
+   245,
+   195,
+   192,
+   185,
+   184,
+   185,
+   183,
+   185,
+   188
+  ]
+ },
+ "selfcheck_runs": [
+  {
+   "run": 1,
+   "forward": "ssh -L (same options as databricks ssh connect)",
+   "upgrade_ms": 460.0,
+   "handshake_ms": 0.3,
+   "rtt_idle_ms": {
+    "n": 30,
+    "p50": 302.1,
+    "p95": 507.4,
+    "min": 195.2
+   },
+   "rtt_streaming_ms": {
+    "n": 31,
+    "p50": 424.1,
+    "p95": 1407.8
+   },
+   "sent_sec": 14.8,
+   "audio_msgs": 184,
+   "audio_bytes": 42830,
+   "last_audio_after_last_send_ms": 1006.8,
+   "text": "こんにちはお散歩に行かれるんですねいいですねそういえばさっき九州の方にお住まいだって言ってましたけどそこら辺の方は"
+  },
+  {
+   "run": 2,
+   "forward": "ssh -L",
+   "upgrade_ms": 451.6,
+   "handshake_ms": 0.3,
+   "rtt_idle_ms": {
+    "n": 18,
+    "p50": 1339.7,
+    "p95": 2969.2,
+    "min": 247.7
+   },
+   "rtt_streaming_ms": {
+    "n": 31,
+    "p50": 863.8,
+    "p95": 4942.7
+   },
+   "sent_sec": 14.8,
+   "audio_msgs": 182,
+   "audio_bytes": 45376,
+   "first_audio_after_start_ms": 5425.2,
+   "last_audio_after_last_send_ms": 2362.8,
+   "audio_gap_ms": {
+    "p50": 53.6,
+    "p95": 257.6,
+    "max": 769.2
+   },
+   "frame_lag_ms": {
+    "p50": 3349.4,
+    "p95": 4983.6,
+    "max": 5425.2,
+    "first_2s_p50": 4915.8,
+    "last_2s_p50": 1952.9
+   },
+   "text": "こんにちおなじみのななですか?うん私は近所の公園までゆっくり散歩に行っていましたよ。季節の花が咲いていました"
+  },
+  {
+   "run": 3,
+   "forward": "ssh -L",
+   "upgrade_ms": 391.7,
+   "handshake_ms": 1.8,
+   "rtt_idle_ms": {
+    "n": 20,
+    "p50": 186.5,
+    "p95": 365.9,
+    "min": 183.0
+   },
+   "rtt_streaming_ms": {
+    "n": 31,
+    "p50": 210.9,
+    "p95": 518.0
+   },
+   "sent_sec": 14.8,
+   "audio_msgs": 182,
+   "audio_bytes": 38923,
+   "first_audio_after_start_ms": 487.7,
+   "last_audio_after_last_send_ms": 277.1,
+   "audio_gap_ms": {
+    "p50": 76.7,
+    "p95": 185.7,
+    "max": 526.4
+   },
+   "frame_lag_ms": {
+    "p50": 512.3,
+    "p95": 832.7,
+    "max": 1023.0,
+    "first_2s_p50": 489.7,
+    "last_2s_p50": 489.4
+   },
+   "text": "こんにちは私は近所の公園を散歩しましたね季節の花が咲いていてきれいでした"
+  },
+  {
+   "run": 4,
+   "forward": "~/.ssh/config LocalForward + databricks ssh connect (the guide)",
+   "upgrade_ms": 377.8,
+   "handshake_ms": 1.9,
+   "rtt_idle_ms": {
+    "n": 20,
+    "p50": 181.8,
+    "p95": 185.5,
+    "min": 180.3
+   },
+   "rtt_streaming_ms": {
+    "n": 31,
+    "p50": 183.5,
+    "p95": 203.5
+   },
+   "sent_sec": 14.8,
+   "audio_msgs": 182,
+   "audio_bytes": 42830,
+   "first_audio_after_start_ms": 482.1,
+   "last_audio_after_last_send_ms": 245.2,
+   "audio_gap_ms": {
+    "p50": 80.2,
+    "p95": 90.1,
+    "max": 102.2
+   },
+   "frame_lag_ms": {
+    "p50": 481.3,
+    "p95": 496.0,
+    "max": 513.5,
+    "first_2s_p50": 484.0,
+    "last_2s_p50": 480.0
+   },
+   "text": "こんにちはお散歩に行かれるんですねいいですねそういえばさっき九州の方にお住まいだって言ってましたけどそこら辺の方は"
+  }
+ ],
+ "selfcheck_input": "macOS `say -v Kyoko` 「こんにちは。最近、急に寒くなってきましたね。週末は何をして過ごしましたか？」 (6.9 s) + 8 s silence, Ogg Opus, one chunk per 80 ms",
+ "gpu_frame_time_per_connection": [
+  {
+   "who": "selfcheck",
+   "frames": 183,
+   "audio_sec": 14.6,
+   "avg_ms": 56.3,
+   "max_ms": 58.7
+  },
+  {
+   "who": "selfcheck",
+   "frames": 183,
+   "audio_sec": 14.6,
+   "avg_ms": 56.4,
+   "max_ms": 102.2
+  },
+  {
+   "who": "selfcheck",
+   "frames": 183,
+   "audio_sec": 14.6,
+   "avg_ms": 56.4,
+   "max_ms": 59.1
+  },
+  {
+   "who": "user",
+   "frames": 704,
+   "audio_sec": 56.3,
+   "avg_ms": 56.4,
+   "max_ms": 58.6
+  },
+  {
+   "who": "user",
+   "frames": 133,
+   "audio_sec": 10.6,
+   "avg_ms": 56.3,
+   "max_ms": 59.2
+  },
+  {
+   "who": "user",
+   "frames": 3252,
+   "audio_sec": 260.2,
+   "avg_ms": 56.6,
+   "max_ms": 60.9
+  },
+  {
+   "who": "user",
+   "frames": 3090,
+   "audio_sec": 247.2,
+   "avg_ms": 56.5,
+   "max_ms": 58.8
+  },
+  {
+   "who": "user",
+   "frames": 2388,
+   "audio_sec": 191.0,
+   "avg_ms": 56.5,
+   "max_ms": 59.0
+  },
+  {
+   "who": "selfcheck (guide)",
+   "frames": 183,
+   "audio_sec": 14.6,
+   "avg_ms": 56.4,
+   "max_ms": 58.9
+  }
+ ],
+ "user_session_web_ui_stats": {
+  "audio_played": "2:56.13",
+  "missed_audio": "0:14.57",
+  "latency_sec": 0.634,
+  "min_max_buffer_sec": [
+   0.0,
+   0.239
+  ],
+  "note": "values shown by the moshi web UI at the end of one conversation (screenshot)"
+ },
+ "user_sessions_total": {
+  "connections": 5,
+  "audio_sec": 765.4,
+  "frames_over_80ms": 0,
+  "avg_ms": 56.5,
+  "max_ms": 60.9
+ }
+}

@@ -1,0 +1,57 @@
+# LLM-jp-Moshi-v1.1-base on Databricks AI Runtime (serverless GPU, A10 x1): smoke tests and benchmark, or
+# (STAGE=register) the clean-process PyFunc check + UC registration for Model Serving. Run from the repo root:
+#   databricks air run -f air/workload.yaml --watch -p <profile> \
+#     [--override env_variables.STAGE=register --override env_variables.UC_MODEL=<catalog>.<schema>.llm_jp_moshi_v1_1 \
+#      --override environment.version=databricks_ai_v5 --override env_variables.AIR_ENVIRONMENT=databricks_ai_v5 \
+#      --override "env_variables.EXTRA_PIP=mlflow>=3.12,<3.14 databricks-sdk>=0.102.0"]
+experiment_name: llm-jp-moshi-v1-1-verify
+compute:
+  num_accelerators: 1
+  accelerator_type: GPU_1xA10    # BF16 weights ~15.4 GB; the model card asks for a 24 GB GPU
+environment:
+  version: databricks_ai_v6      # Databricks AI environment v6 (pinned explicitly; omitting it gives the Standard environment)
+code_source:
+  root_path: ..
+  include_paths: [air/infer.py, common/moshi_common.py, serving/moshi_pyfunc.py]
+command: |
+  set -e
+  echo "AIR_ENVIRONMENT=$AIR_ENVIRONMENT"
+  nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
+  # Keep every CUDA-related package the environment ships (constraints file).
+  python - <<'PY' > /tmp/keep.txt
+  from importlib.metadata import version, PackageNotFoundError
+  for p in ("torch", "torchaudio", "torchvision", "numpy", "huggingface-hub"):
+      try:
+          print(f"{p}=={version(p)}")
+      except PackageNotFoundError:
+          pass
+  PY
+  cat /tmp/keep.txt
+  pip freeze 2>/dev/null | sort > /tmp/before.txt
+  # moshi 0.2.2 (the version the model card pins) declares torch<2.7 and huggingface-hub<0.29. Its inference code only
+  # needs torch, numpy, safetensors, sentencepiece, einops, huggingface_hub and bitsandbytes (imported on every linear
+  # layer call, even for unquantized weights), so install it without its dependency pins and add only what is missing.
+  pip install -q --no-deps "moshi==${MOSHI_VERSION}" 2>&1 | tail -2
+  MISSING=""
+  for m in sentencepiece:sentencepiece einops:einops safetensors:safetensors soundfile:soundfile scipy:scipy bitsandbytes:bitsandbytes; do
+    python -c "import ${m%%:*}" 2>/dev/null || MISSING="$MISSING ${m##*:}"
+  done
+  if [ -n "$MISSING" ]; then echo "installing missing:$MISSING"; pip install -q -c /tmp/keep.txt $MISSING 2>&1 | tail -2; fi
+  # Only for the registration run on databricks_ai_v5 (its MLflow / databricks-sdk are older than Model Serving needs).
+  if [ -n "$EXTRA_PIP" ]; then pip install -q -c /tmp/keep.txt $EXTRA_PIP 2>&1 | tail -2; fi
+  pip freeze 2>/dev/null | sort > /tmp/after.txt
+  export EXTRA_DEPS="$(comm -13 /tmp/before.txt /tmp/after.txt | tr '\n' ';')"
+  echo "EXTRA_DEPS=$EXTRA_DEPS"
+  python -c "import moshi, torch; from moshi.models import loaders, LMGen; print('moshi', moshi.__version__, 'torch', torch.__version__, torch.version.cuda)"
+  python "$CODE_SOURCE_PATH/air/infer.py"
+env_variables:
+  AIR_ENVIRONMENT: "databricks_ai_v6"
+  STAGE: "verify"
+  MOSHI_VERSION: "0.2.2"
+  N_BENCH: "16"
+  ASR_CHECK: "1"
+  EXTRA_PIP: ""
+  HF_HUB_ENABLE_HF_TRANSFER: "0"   # the image presets 1 without hf_transfer installed
+  HF_XET_HIGH_PERFORMANCE: "1"
+max_retries: 0
+timeout_minutes: 90

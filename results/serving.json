@@ -1,0 +1,137 @@
+{
+ "status": "PASS",
+ "method": "pyfunc（custom model、base64 wav 入力 → wav + テキスト出力）",
+ "workload_type": "GPU_MEDIUM",
+ "workload_size": "Small",
+ "scale_to_zero": true,
+ "model_logged_from": {
+  "environment": "databricks_ai_v5",
+  "torch": "2.9.0+cu129",
+  "moshi": "0.2.2",
+  "bitsandbytes": "0.49.1",
+  "mlflow": "3.13.1",
+  "packaging": "env_pack (EnvPackConfig name=databricks_model_serving, install_dependencies=False)",
+  "uc_model_version": "1"
+ },
+ "pyfunc_clean_process_check": {
+  "load_sec": 8.5,
+  "predict_sec": 48.6,
+  "text": "こんにちは何か好きな教科はありますか?はいそうなんですねはいはいはい確かにどちらも大切そうですよね",
+  "error": null,
+  "has_audio": true,
+  "ms_per_step": 55.38
+ },
+ "endpoint_ready_after_sec": 703.9,
+ "warmup_first_request_sec": 18.2,
+ "client": {
+  "environment": "databricks_ai_v6",
+  "accelerator": "GPU_1xA10（クライアントのみ）"
+ },
+ "started_at": "2026-12-23T14:09:26+09:00",
+ "finished_at": "2026-12-23T14:20:33+09:00",
+ "settings": {
+  "pad_silence_sec": 4.0,
+  "seed": "server default (4242)"
+ },
+ "tests": [
+  {
+   "name": "ja_reply_0",
+   "passed": true,
+   "informational": false,
+   "detail": {
+    "user_ref": "技術決定論のほとんどの解釈は、2つの一般論を共有しています。1つは技術の発展自体が文化的・政治的な影響を大きく超えた道をたどっていること、もう1つは技術が社会的に条件づけられたものではなく、むしろ内在",
+    "text": "こんにちはなるほどうん具体的にどういう意味ですか?はい分かりました",
+    "error": null,
+    "latency_sec": 18.712,
+    "server_ms_per_step": 55.79,
+    "rtf": 0.6974,
+    "output_sec": 26.64,
+    "rms_after_input": 0.03788
+   },
+   "error": null
+  },
+  {
+   "name": "ja_reply_1",
+   "passed": true,
+   "informational": false,
+   "detail": {
+    "user_ref": "地殻が薄いため、近い方には海が多くなることがあります。溶岩が浮上しやすくなっていました。",
+    "text": "こんにちは普段に興味はありますか?そうなんですねはいどんなものをよくご覧になりますか?",
+    "error": null,
+    "latency_sec": 10.435,
+    "server_ms_per_step": 55.86,
+    "rtf": 0.6983,
+    "output_sec": 14.8,
+    "rms_after_input": 0.04094
+   },
+   "error": null
+  },
+  {
+   "name": "ja_reply_2",
+   "passed": true,
+   "informational": false,
+   "detail": {
+    "user_ref": "都市はモロッコのスルタンによってダルル・バディアとして再建され、貿易拠点を設立したスペイン人貿易商によってカサブランカと名付けられました。",
+    "text": "こんにちは普段お出かけはどれくらいしますか?うんうんお出かけは結構いろんなことされるんですねちなみになんかおすすめ",
+    "error": null,
+    "latency_sec": 15.057,
+    "server_ms_per_step": 55.75,
+    "rtf": 0.6969,
+    "output_sec": 21.44,
+    "rms_after_input": 0.05735
+   },
+   "error": null
+  },
+  {
+   "name": "en_reply_info",
+   "passed": true,
+   "informational": true,
+   "detail": {
+    "user_ref": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with o",
+    "text": "こんにちは電車の中で気を使うことありますか?はい完璧にぶつかり合うわけじゃないですよねはい分かります",
+    "error": null,
+    "latency_sec": 11.768,
+    "server_ms_per_step": 55.88,
+    "rtf": 0.6985,
+    "output_sec": 16.72,
+    "rms_after_input": 0.01733
+   },
+   "error": null
+  },
+  {
+   "name": "text_only_response",
+   "passed": true,
+   "informational": false,
+   "detail": {
+    "text": "こんにちは普段に興味はありますか?そうなんですねはいどんなものをよくご覧になりますか?",
+    "audio_b64": null,
+    "input_sec": 10.74,
+    "output_sec": 14.8,
+    "ms_per_step": 55.86,
+    "rtf": 0.6983,
+    "latency_sec": 10.345,
+    "error": null
+   },
+   "error": null
+  },
+  {
+   "name": "bad_audio_rejected",
+   "passed": true,
+   "informational": false,
+   "detail": {
+    "text": null,
+    "audio_b64": null,
+    "input_sec": null,
+    "output_sec": null,
+    "ms_per_step": null,
+    "rtf": null,
+    "latency_sec": 0.0,
+    "error": "LibsndfileError: Error opening <_io.BytesIO object at 0x7f90e0b0fa60>: Format not recognised."
+   },
+   "error": null
+  }
+ ],
+ "openai_compatible": "対象外（音声の PyFunc。dataframe_records 形式で呼ぶ）",
+ "errors": [],
+ "endpoint_deleted": true
+}

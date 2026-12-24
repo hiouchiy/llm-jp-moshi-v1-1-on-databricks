@@ -1,0 +1,41 @@
+{
+ "conditions": {
+  "endpoint": "Model Serving GPU_MEDIUM（A10G）×1 replica、PyFunc",
+  "clips": "FLEURS ja test の先頭 16 発話（計 208.3 秒）",
+  "pad_silence_sec": 4.0,
+  "stream_audio_sec": 272.3,
+  "rtfx_definition": "処理した音声の秒数（発話 + 無音 4 秒）/ 経過時間",
+  "request": "1 リクエスト 1 発話、応答の音声（base64 WAV）を含む",
+  "concurrency_note": "1 replica はセッションを 1 つずつ処理するので、concurrency を上げた分は待ち行列になる",
+  "runs": 1,
+  "client": "AI Runtime（GPU_1xA10、databricks_ai_v6）から REST"
+ },
+ "results": [
+  {
+   "concurrency": 1,
+   "clips": 16,
+   "stream_audio_sec": 272.3,
+   "wall_sec": 192.27,
+   "rtfx": 1.416,
+   "req_per_sec": 0.083,
+   "latency_p50_sec": 11.5113,
+   "latency_p95_sec": 15.9934,
+   "server_ms_per_step_p50": 55.845,
+   "error_rate": 0.0,
+   "sample_errors": []
+  },
+  {
+   "concurrency": 4,
+   "clips": 16,
+   "stream_audio_sec": 272.3,
+   "wall_sec": 191.1,
+   "rtfx": 1.425,
+   "req_per_sec": 0.084,
+   "latency_p50_sec": 42.935,
+   "latency_p95_sec": 57.2826,
+   "server_ms_per_step_p50": 55.86,
+   "error_rate": 0.0,
+   "sample_errors": []
+  }
+ ]
+}

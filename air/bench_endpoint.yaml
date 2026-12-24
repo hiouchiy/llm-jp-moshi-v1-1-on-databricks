@@ -1,0 +1,20 @@
+# Model Serving check: test and benchmark the endpoint from AI Runtime (client side only; A10 is enough).
+#   databricks air run -f air/bench_endpoint.yaml --watch -p <profile> --override env_variables.ENDPOINT_NAME=<endpoint>
+experiment_name: llm-jp-moshi-v1-1-endpoint-bench
+compute:
+  num_accelerators: 1
+  accelerator_type: GPU_1xA10
+environment:
+  version: databricks_ai_v6   # pinned explicitly
+code_source:
+  root_path: ..
+  include_paths: [air/bench_endpoint.py, common/moshi_common.py]
+command: |
+  set -e
+  python "$CODE_SOURCE_PATH/air/bench_endpoint.py"
+env_variables:
+  WORKLOAD_TYPE: "GPU_MEDIUM"
+  N_BENCH: "16"
+  HF_HUB_ENABLE_HF_TRANSFER: "0"
+max_retries: 0
+timeout_minutes: 75
