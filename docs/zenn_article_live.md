@@ -295,3 +295,32 @@ Moshi は、接続するとすぐに「こんにちは、なんか気になっ�
 - L40S や H100 で、1 枚の GPU で同時に何人と話せるかを測りたい
 
 ここで紹介したスクリプトと計測結果は、すべて [GitHub のリポジトリ](https://github.com/hiouchiy/llm-jp-moshi-v1-1-on-databricks)にあります。ご自分のワークスペースでも、同じ手順で試してみてください。
+
+## 参考
+
+モデルと開発元:
+
+- [LLM-jp-Moshi-v1.1-base（Model Card）](https://huggingface.co/llm-jp/llm-jp-moshi-v1.1-base)
+- [LLM-jp-Moshi-v1.1-topic-prompted（Model Card）](https://huggingface.co/llm-jp/llm-jp-moshi-v1.1-topic-prompted)
+- [同時双方向日本語音声対話モデル「LLM-jp-Moshi-v1.1」を公開（国立情報学研究所 大規模言語モデル研究開発センター）](https://llmc.nii.ac.jp/topics/20261222/)
+- [LLM-jp-Moshi-v1.1 のプロジェクトページ](https://llm-jp.github.io/llm-jp-moshi/v1.1)
+- [LLM-jp（国立情報学研究所 大規模言語モデル研究開発センター）](https://llmc.nii.ac.jp/llm-jp/)
+
+Moshi（Kyutai）:
+
+- [kyutai-labs/moshi（GitHub）](https://github.com/kyutai-labs/moshi): `moshi` パッケージ、`moshi.server`、Web 画面
+- [kyutai/moshiko-pytorch-bf16（Hugging Face）](https://huggingface.co/kyutai/moshiko-pytorch-bf16): ベースの Moshi と音声 codec の Mimi
+
+Databricks のドキュメント:
+
+- [AI Runtime](https://docs.databricks.com/aws/en/machine-learning/ai-runtime/)
+- [AI Runtime quickstart](https://docs.databricks.com/aws/en/machine-learning/ai-runtime/quickstart)
+- [Connect to Databricks using an SSH tunnel](https://docs.databricks.com/aws/en/dev-tools/ssh-tunnel)
+- [ssh command group（Databricks CLI）](https://docs.databricks.com/aws/en/dev-tools/cli/reference/ssh-commands)
+- [Manage port forwarding to serverless compute](https://docs.databricks.com/aws/en/admin/workspace-settings/port-forwarding-serverless)
+- [Authentication for the Databricks CLI](https://docs.databricks.com/aws/en/dev-tools/cli/authentication)
+- [jobs command group（Databricks CLI）](https://docs.databricks.com/aws/en/dev-tools/cli/reference/jobs-commands)
+
+その他:
+
+- [保護されたコンテキスト（MDN）](https://developer.mozilla.org/ja/docs/Web/Security/Secure_Contexts): ブラウザが `http://localhost` を信頼できるオリジンとして扱うこと
